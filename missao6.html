@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Missão 06 – Calculadora de Média</title>
+  <style>
+    body{font-family:Arial;padding:20px;background:#f8fafc}
+    header{text-align:center;margin-bottom:16px}
+    header h2{color:#22c55e}
+    .card{border:1px solid #ddd;padding:16px;border-radius:12px;max-width:560px;margin:0 auto;background:#fff}
+    .link{display:inline-block;margin-bottom:12px;text-decoration:none;color:#0f172a}
+    footer{text-align:center;margin-top:20px;padding-top:10px;border-top:1px solid #ddd;color:#555}
+    footer strong{color:#22c55e}
+  </style>
+</head>
+<body>
+  <header><h2>Projeto JavaScript – Beatriz Andrade</h2></header>
+  <a class="link" href="index.html">← Voltar ao menu</a>
+  <div class="card">
+    <h3>Calculadora de Média (0–10)</h3>
+    <input id="n1" type="number" step="0.1" min="0" max="10" placeholder="Nota 1" />
+    <input id="n2" type="number" step="0.1" min="0" max="10" placeholder="Nota 2" />
+    <button onclick="calc()">Calcular</button>
+    <p id="res"></p>
+  </div>
+  <footer><small>Desenvolvido por <strong>Beatriz Andrade</strong></small></footer>
+  <script>
+    // Converte entradas em números e calcula média
+    const n1El=document.getElementById('n1');
+    const n2El=document.getElementById('n2');
+    const res=document.getElementById('res');
+    function calc(){
+      const n1=Number(n1El.value), n2=Number(n2El.value);
+      if(isNaN(n1)||isNaN(n2)) return res.textContent='Preencha as notas.';
+      const m=((n1+n2)/2).toFixed(1);
+      res.textContent = m>=6? `Média ${m} – Aprovado(a) ✅` : `Média ${m} – Recuperação/Refazer`;
+    }
+  </script>
+</body>
+</html>
